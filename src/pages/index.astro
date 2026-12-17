@@ -1,11 +1,70 @@
 ---
 import registry from '../../public/index.json';
-const packages = Object.entries(registry.packages);
+import { release, packages } from '../catalog.mjs';
+const setupUrl = 'https://github.com/m4rshal/m4rs-get/releases/download/v' + release.version + '/m4rs-get-Setup-' + release.version + '-windows-x64.exe';
+const bootstrapUrl = 'https://raw.githubusercontent.com/m4rshal/m4rs-get/' + release.bootstrapRef + '/bootstrap.ps1';
+const bootstrapCommand = 'Invoke-WebRequest -UseBasicParsing -Uri "' + bootstrapUrl + '" -OutFile .\\bootstrap.ps1';
 ---
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>m4rs-get | Official Registry</title><meta name="description" content="m4rs-get 公式パッケージレジストリ"/></head>
-<body><main><header><a href="/">m4rs-<strong>get</strong></a><a href="https://github.com/m4rshal/m4rs-get">GitHub</a></header><section><small>OFFICIAL PACKAGE REGISTRY</small><h1>Install. Update.<br/><strong>Manage.</strong></h1><p>m4rshal の公式パッケージ配布基盤。現在は開発中です。</p><a class="link" href="/index.json">Registry JSON ↗</a></section><section><h2>Packages <small>{packages.length}</small></h2>{packages.length === 0 ? <p class="empty">現在公開中のパッケージはありません。</p> : packages.map(([id]) => <p>{id}</p>)}</section><footer>m4rs-get · m4rshal.com</footer></main></body></html>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>m4rs-get | 公式パッケージマネージャー</title>
+<meta name="description" content="m4rshal公式のWindows向けパッケージマネージャー。インストール、更新、修復、削除を一つのCLIから。"/>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="wrap nav"><a class="brand" href="/">m4rs-<strong>get</strong></a><nav aria-label="メイン"><a href="#install">導入</a><a href="#packages">パッケージ</a><a href="#guide">ガイド</a><a href="https://github.com/m4rshal/m4rs-get">GitHub ↗</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">OFFICIAL PACKAGE MANAGER</p><h1>Install. Update.<br/><strong>Manage.</strong></h1><p class="lead">m4rshalのツールを、一つのコマンドで管理する。</p><p>Windows向けの公式パッケージマネージャー。導入・更新・修復・削除をCLIから操作できます。</p><div class="actions"><a class="primary" href="#install">インストール</a><a class="secondary" href="#packages">パッケージ一覧</a></div><p class="meta">Windows x64 · ユーザー単位 · {release.channel} v{release.version}</p></div>
+  <div class="terminal"><div class="terminal-head">PowerShell <span>m4rs-get</span></div><div class="terminal-body"><p><span>PS &gt;</span> m4rs-get search</p>{packages.map(p=><p class="output">{p.id}　{p.version}　{p.name}</p>)}<p><span>PS &gt;</span> m4rs-get install waymark</p><p class="ok">SHA-256: OK</p><p class="output">インストーラー正常終了・管理DB登録完了</p><p><span>PS &gt;</span> m4rs-get verify</p><p class="ok">管理DB・OS登録の整合性検証完了</p></div><div class="terminal-foot">使用例（表示は一部省略）</div></div>
+</section>
+<section id="install">
+<p class="eyebrow">01 / GET STARTED</p><h2>インストール</h2>
+<div class="columns"><article class="panel"><h3>Setup EXE</h3><p>Windows x64用。管理者権限不要のユーザー単位インストールです。</p><a class="primary" href={setupUrl}>Setupをダウンロード</a><div class="sub-links"><a href={setupUrl + '.sha256'}>SHA-256</a><a href={'https://github.com/m4rshal/m4rs-get/releases/tag/v' + release.version}>リリース詳細 ↗</a></div><p class="meta">ダウンロード後、公開SHA-256との一致を確認してから実行してください。</p></article>
+<article class="panel"><h3>PowerShell Bootstrap</h3><p>スクリプトを取得し、内容を確認してから実行してください。</p><div class="code"><code>{bootstrapCommand}</code><button type="button" data-copy={bootstrapCommand} aria-label="取得コマンドをコピー">Copy</button></div><div class="code"><code>{'.\\bootstrap.ps1 -Version ' + release.version + ' -Silent'}</code><button type="button" data-copy={'.\\bootstrap.ps1 -Version ' + release.version + ' -Silent'} aria-label="実行コマンドをコピー">Copy</button></div><a href={bootstrapUrl}>スクリプトの内容を見る ↗</a></article></div>
+<p class="notice">{release.channel === 'Stable' ? '安定版を配布しています。' : '現在は正式公開前のRelease Candidateです。'} 公的コード署名は未実装です。Windowsの警告が表示される場合があります。配布元とハッシュを確認してください。</p>
+<div class="code"><code>m4rs-get update</code><button type="button" data-copy="m4rs-get update" aria-label="更新コマンドをコピー">Copy</button></div><p class="meta">導入後は新しいPowerShellを開いて実行してください。</p>
+</section>
+<section id="packages">
+<p class="eyebrow">02 / REGISTRY</p><h2>パッケージ <span class="count">{packages.length}</span></h2>
+<div class="columns">{packages.map(p=><article class="panel package"><div class="package-head"><div class="glyph" aria-hidden="true">{p.id.slice(0,2).toUpperCase()}</div><div><h3>{p.name}</h3><span class="meta">{p.id}</span></div><span class="version">v{p.version}</span></div><p>{p.description}</p><div class="meta">{p.platforms.join(' · ')}</div><div class="code"><code>{'m4rs-get install ' + p.id}</code><button type="button" data-copy={'m4rs-get install ' + p.id} aria-label={p.name + ' のインストールコマンドをコピー'}>Copy</button></div><div class="sub-links"><a href={p.repo}>GitHub ↗</a><a href={p.installer.url}>Setup ↗</a></div><details><summary>SHA-256 / 配布情報</summary><p class="hash">{p.installer.sha256}</p><p class="meta">形式: {p.installer.type.toUpperCase()}</p></details></article>)}</div>
+</section>
+<section id="guide">
+<p class="eyebrow">03 / CLI REFERENCE</p><h2>使い方</h2>
+<div class="commands">{[
+['m4rs-get update','公式レジストリを更新'],
+['m4rs-get search','パッケージ検索'],
+['m4rs-get show waymark','パッケージ詳細'],
+['m4rs-get install waymark','インストール'],
+['m4rs-get installed','管理済み一覧'],
+['m4rs-get detect waymark','OS登録を確認'],
+['m4rs-get adopt waymark','既存導入を管理対象に追加'],
+['m4rs-get outdated','更新候補を確認'],
+['m4rs-get upgrade --all','管理パッケージを一括更新'],
+['m4rs-get repair waymark','修復'],
+['m4rs-get remove waymark','削除'],
+['m4rs-get verify','OS登録と管理DBの整合性確認'],
+['m4rs-get doctor','キャッシュ・環境診断'],
+['m4rs-get self-update --check','本体の更新確認'],
+['m4rs-get self-update','本体の自動更新']
+].map(([command,description])=><div class="command-row"><code>{command}</code><span>{description}</span><button type="button" data-copy={command} aria-label={command + ' をコピー'}>Copy</button></div>)}</div>
+<p class="meta">開発版の本体更新には --prerelease を追加します。変更操作は対応する場合に --dry-run / --silent を指定できます。</p>
+</section>
+<section id="security"><p class="eyebrow">04 / TRUST</p><h2>配布とセキュリティ</h2><div class="columns"><article class="panel"><h3>検証と配布元</h3><p>公式HTTPSレジストリ、m4rshalのGitHub Releases、SHA-256照合を使用します。実行前にレジストリを再取得し、取得失敗時は変更操作を中止します。</p></article><article class="panel"><h3>現在の制約</h3><p>独立したレジストリ署名、Authenticode署名、完全な障害復旧は未実装です。verifyはOS登録と管理DBの照合であり、導入済みファイルの完全性検査ではありません。</p></article></div><a href="/index.json">Registry JSON ↗</a><p class="meta">Schema v{registry.schemaVersion} · {registry.id}</p></section>
+</main>
+<footer class="wrap"><span>m4rs-get · <a href="https://m4rshal.com/">m4rshal.com</a></span><a href="https://github.com/m4rshal/m4rs-get-registry">Registry source ↗</a></footer>
+<script>
+document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach(button => {
+ button.addEventListener('click', async () => {
+   try { await navigator.clipboard.writeText(button.dataset.copy ?? ''); button.textContent='Copied'; }
+   catch { button.textContent='Failed'; }
+   window.setTimeout(()=>{button.textContent='Copy';},1500);
+ });
+});
+</script>
+</body></html>
 <style>
-:global(*){box-sizing:border-box}:global(body){margin:0;background:#080e23;color:#e2e8f0;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:960px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;border-bottom:1px solid #26344e;padding-bottom:20px}a{color:inherit;text-decoration:none}header a:first-child{font-weight:700;font-size:1.3rem}strong,.link{color:#60a5fa}section{padding:48px 0;border-bottom:1px solid #26344e}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.1;margin:16px 0}small,footer{color:#94a3b8}p{color:#cbd5e1}.empty{border:1px solid #26344e;border-radius:8px;padding:24px}footer{padding:24px 0}
+:global(*){box-sizing:border-box}:global(html){scroll-behavior:smooth}:global(body){margin:0;background:#080e23;color:#e2e8f0;font:15px/1.7 system-ui,sans-serif}:global(a){color:#93c5fd;text-decoration:none}:global(a:hover){text-decoration:underline}:global(a:focus-visible),button:focus-visible{outline:2px solid #93c5fd;outline-offset:4px}.wrap{max-width:1120px;margin:auto;padding-inline:24px}header{border-bottom:1px solid #26344e}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}.brand{font-size:1.5rem;font-weight:800;color:#f1f5f9}strong{color:#60a5fa}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#cbd5e1;font-size:.88rem}.skip{position:absolute;left:8px;top:-100px;background:#fff;color:#000;padding:8px}.skip:focus{top:8px}section{padding:56px 0;border-bottom:1px solid #26344e;scroll-margin-top:24px}.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:40px;padding:80px 0}.eyebrow{color:#93c5fd;font-size:.72rem;font-weight:700;letter-spacing:.15em;margin:0 0 10px}h1{font-size:clamp(3rem,6vw,5.2rem);line-height:1.06;letter-spacing:-.045em;margin:12px 0 24px}h2{font-size:clamp(1.7rem,3vw,2.25rem);margin:0 0 22px}h3{font-size:1.15rem;margin:0 0 8px}p{color:#cbd5e1;margin:10px 0 16px}.lead{font-size:1.15rem;font-weight:600;color:#f1f5f9}.actions,.sub-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:20px 0}.primary,.secondary{display:inline-flex;align-items:center;padding:10px 18px;border-radius:7px;font-weight:700}.primary{background:#60a5fa;color:#071126}.secondary{border:1px solid #3b526f;color:#e2e8f0}.meta{font-size:.82rem;color:#94a3b8}.terminal,.panel{border:1px solid #293a57;border-radius:12px;background:#101a30;min-width:0}.terminal{box-shadow:0 18px 60px #02061780}.terminal-head,.terminal-foot{padding:10px 16px;background:#16223a;color:#94a3b8;font-size:.8rem;display:flex;justify-content:space-between}.terminal-head{border-radius:12px 12px 0 0}.terminal-foot{border-radius:0 0 12px 12px}.terminal-body{padding:18px;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;overflow-wrap:anywhere}.terminal-body p{margin:5px 0;color:#e2e8f0}.terminal-body span{color:#93c5fd}.terminal-body .output{color:#a6b6cd}.terminal-body .ok{color:#86efac}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{padding:24px}.notice{border-left:3px solid #94a3b8;padding:8px 14px;background:#111b2f;font-size:.9rem}.code{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#080e20;border:1px solid #293a57;padding:10px 12px;border-radius:6px;margin:12px 0;min-width:0}code{font-family:ui-monospace,Consolas,monospace;font-size:.84rem;overflow-wrap:anywhere;min-width:0;color:#dbeafe}button{font:inherit;font-size:.73rem;background:#1c2c47;color:#e2e8f0;border:1px solid #354967;border-radius:5px;padding:5px 9px;cursor:pointer;flex-shrink:0}button:hover{background:#293e5e}.count,.version{font-size:.78rem;font-weight:500;color:#a8c6ee;border:1px solid #365070;padding:3px 8px;border-radius:5px;vertical-align:middle}.package-head{display:flex;gap:12px;align-items:center}.package-head h3{margin:0}.package-head .version{margin-left:auto}.glyph{width:42px;height:42px;display:grid;place-items:center;background:#1c3555;color:#93c5fd;border-radius:8px;font-weight:800}.hash{font-family:monospace;overflow-wrap:anywhere;font-size:.8rem}summary{cursor:pointer;color:#a8c6ee;font-size:.85rem}.commands{border:1px solid #293a57;border-radius:10px;overflow:hidden}.command-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 15px;border-bottom:1px solid #26344e;background:#101a30}.command-row:last-child{border-bottom:0}.command-row span{font-size:.85rem;color:#b9c7dc}footer{display:flex;justify-content:space-between;gap:10px;padding-block:24px;color:#94a3b8;font-size:.85rem}@media(max-width:760px){.hero,.columns{grid-template-columns:1fr}.hero{padding:48px 0;gap:24px}.nav{align-items:flex-start;flex-direction:column;padding-block:16px;gap:8px}nav{gap:16px}section{padding:36px 0}.command-row{grid-template-columns:minmax(0,1fr) auto}.command-row span{grid-column:1;grid-row:2}.command-row button{grid-column:2;grid-row:1/3}.panel{padding:18px}}@media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}}
 </style>
