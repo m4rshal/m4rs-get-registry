@@ -1,6 +1,6 @@
 # m4rs-get Registry
 
-公式パッケージレジストリ・Webカタログ。公開予定: https://get.m4rshal.com/
+公式パッケージレジストリ・Webカタログ。公開予定: https://m4rs-get.m4rshal.com/
 
 登録は m4rshal と同一プロジェクトの管理者のみ。外部アップロードは非対応。公的コード署名は省略し、SHA-256検証を必須とする。レジストリ署名方式は未確定。
 
