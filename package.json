@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "check": "node scripts/validate.mjs",
     "build": "npm run check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "wrangler deploy",
+    "deploy:preview": "wrangler versions upload"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -14,5 +16,8 @@
   "dependencies": {
     "astro": "^6.0.0",
     "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.83.0"
   }
 }
