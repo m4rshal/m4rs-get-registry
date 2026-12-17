@@ -1,2 +1,2 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ output: 'static', site: 'https://get.m4rshal.com' });
+export default defineConfig({ output: 'static', site: 'https://m4rs-get.m4rshal.com' });
