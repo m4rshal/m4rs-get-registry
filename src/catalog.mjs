@@ -1,8 +1,8 @@
 import registry from '../public/index.json' with { type: 'json' };
 export const release = {
-  version: '0.1.0-rc.1',
-  channel: 'Release Candidate',
-  bootstrapRef: '8f30e37d99fd4b50184a5f88aa64b61769b0c15f9416876268157448425d5a0c'
+  version: '0.1.0',
+  channel: 'Stable',
+  bootstrapRef: 'b1ab80998e320193e859b37d25f5118e83541f4cffb9748aaf2c48676d0d1549'
 };
 const descriptions = {
   waymark: '登録したディレクトリへ短いコマンドで移動するPowerShell向けパス管理ツール。',
