@@ -2,5 +2,23 @@
   "schemaVersion": 1,
   "id": "com.m4rshal.get",
   "name": "m4rs-get Official Registry",
-  "packages": {}
+  "packages": {
+    "waymark": {
+      "versions": {
+        "0.3.0": {
+          "name": "Waymark",
+          "version": "0.3.0",
+          "platforms": {
+            "windows-x64": {
+              "installer": {
+                "type": "exe",
+                "url": "https://github.com/m4rshal/waymark/releases/download/v0.3.0/Waymark-Setup-0.3.0-windows-x64.exe",
+                "sha256": "79151119b178409560799f6a3d2ae265134f9a62e55cf43e06b1d78f944b4774"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
