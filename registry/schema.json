@@ -66,6 +66,9 @@
                       },
                       "update": {
                         "$ref": "#/definitions/asset"
+                      },
+                      "lifecycle": {
+                        "$ref": "#/definitions/lifecycle"
                       }
                     }
                   }
@@ -102,6 +105,33 @@
         "sha256": {
           "type": "string",
           "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": [
+        "product_key",
+        "owner_value",
+        "owner",
+        "strategy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "product_key": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]{1,128}$"
+        },
+        "owner_value": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]{1,128}$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]{1,128}$"
+        },
+        "strategy": {
+          "const": "setup-cli-v1"
         }
       }
     }

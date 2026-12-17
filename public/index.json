@@ -14,6 +14,35 @@
                 "type": "exe",
                 "url": "https://github.com/m4rshal/waymark/releases/download/v0.3.0/Waymark-Setup-0.3.0-windows-x64.exe",
                 "sha256": "79151119b178409560799f6a3d2ae265134f9a62e55cf43e06b1d78f944b4774"
+              },
+              "lifecycle": {
+                "product_key": "m4rshal.Waymark",
+                "owner_value": "WaymarkOwner",
+                "owner": "m4rshal.Waymark",
+                "strategy": "setup-cli-v1"
+              }
+            }
+          }
+        }
+      }
+    },
+    "debcli": {
+      "versions": {
+        "0.1.0": {
+          "name": "debcli",
+          "version": "0.1.0",
+          "platforms": {
+            "windows-x64": {
+              "installer": {
+                "type": "exe",
+                "url": "https://github.com/m4rshal/debcli/releases/download/v0.1.0/Debcli-Setup-0.1.0-windows-x64.exe",
+                "sha256": "80fb14deaad26130b452c3c8c0b3e80130a2e4124e78a9fc58b0a7d03d49be6b"
+              },
+              "lifecycle": {
+                "product_key": "m4rshal.Debcli",
+                "owner_value": "DebcliOwner",
+                "owner": "m4rshal.Debcli",
+                "strategy": "setup-cli-v1"
               }
             }
           }
